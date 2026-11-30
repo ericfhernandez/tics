@@ -4,6 +4,8 @@ Find the phrases your model keeps repeating. Ban them with a Stop hook.
 
 Models repeat verbal tics like "load-bearing" and "You're absolutely right" even when CLAUDE.md says not to. Rules in a prompt get ignored. A hook does not. tics reads your own Claude Code transcripts, ranks what your model repeats, and blocks any reply that uses a phrase on your banlist.
 
+On the author's last 30 days (9,375 replies in 249 sessions), the top known tics were "honest" (17.2 per 1,000 replies), "here's what" (8.4), "you're right" (7.7) and "honestly" (6.8). The demo below uses a small made-up transcript in `examples/demo` so you can try it without your own history.
+
 ```
 $ python3 tics.py report --days 3650 --root examples/demo
 60 replies in 6 sessions, 6 days
@@ -59,7 +61,7 @@ When a reply uses a banned phrase, the hook blocks it once and tells the model w
 
 ## Commands
 
-- `report [--days 30] [--project TEXT] [--root DIR] [--top 25] [--min-sessions 3] [--json] [--examples]`: rank repeated 2 to 4 word phrases by the number of sessions they appear in. Single words only show up if they are on the known list.
+- `report [--days 30] [--project TEXT] [--root DIR] [--top 25] [--min-sessions 3] [--json] [--examples]`: rank repeated 2 to 4 word phrases by the number of sessions they appear in. Single words only show up if they are on the known list. Sessions with fewer than 2 typed prompts are skipped (`--min-prompts`), and phrases the user typed in the same session are not counted, so scripted runs that repeat their own wording don't swamp the table.
 - `ban PHRASE...`, `unban PHRASE...`, `list`: edit the banlist. It lives in `~/.claude/tics-ban.txt`, one phrase per line. Set `TICS_BANLIST` to use another file.
 - `hook`: the Stop hook. Matching ignores case and treats curly and straight apostrophes the same. Code blocks and inline code are skipped.
 

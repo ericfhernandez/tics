@@ -82,27 +82,36 @@ def ngrams(text):
     return out
 
 
-def analyze(files, min_sessions, want_text=False):
+def analyze(files, min_sessions, want_text=False, min_prompts=2):
     known = {k: pat(k) for k in KNOWN}
     sess, reps, days, texts = Counter(), Counter(), set(), []
     n_rep = n_sess = 0
     for f in files:
-        seen, hit = Counter(), 0
+        seen, hit, echo, prompts, reps_here = Counter(), 0, set(), 0, 0
         for e in entries(f):
+            if e.get("type") == "user":  # words the user (or a scripted prompt) fed in are not the model's tics
+                u = clean(reply_text(e))
+                echo |= ngrams(u)
+                prompts += bool(u.strip())
             if e.get("type") != "assistant":
                 continue
             t = clean(reply_text(e))
             if not t.strip():
                 continue
-            n_rep += 1
+            reps_here += 1
             hit = 1
             days.add((e.get("timestamp") or "")[:10])
             if want_text:
                 texts.append(t)
             for g in ngrams(t) | {k for k, p in known.items() if p.search(t)}:
                 seen[g] += 1
+        if prompts < min_prompts:  # one-prompt sessions are mostly scripts repeating their own wording
+            continue
+        n_rep += reps_here
         n_sess += hit
         for g, c in seen.items():
+            if g in echo and g not in known:
+                continue
             sess[g] += 1
             reps[g] += c
     rows = [{"phrase": g, "sessions": s, "per_1k": round(1000 * reps[g] / max(n_rep, 1), 1), "known": g in known}
@@ -123,7 +132,7 @@ def prune(rows, top):
 
 def cmd_report(a):
     files = transcripts(a.days, a.project, a.root)
-    n, m, d, rows, texts = analyze(files, a.min_sessions, a.examples)
+    n, m, d, rows, texts = analyze(files, a.min_sessions, a.examples, a.min_prompts)
     rows = prune(rows, a.top)
     if a.examples:
         for r in rows:
@@ -210,6 +219,7 @@ def main(argv=None):
     r.add_argument("--root", help="transcripts dir (default ~/.claude/projects)")
     r.add_argument("--top", type=int, default=25)
     r.add_argument("--min-sessions", type=int, default=3)
+    r.add_argument("--min-prompts", type=int, default=2, help="skip sessions with fewer typed prompts (scripted runs)")
     r.add_argument("--json", action="store_true")
     r.add_argument("--examples", action="store_true", help="show a short excerpt per phrase (private data)")
     r.set_defaults(f=cmd_report)

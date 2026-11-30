@@ -12,7 +12,10 @@ def write_root(replies_per_session):
     os.makedirs(os.path.join(root, "proj"))
     for i, replies in enumerate(replies_per_session):
         with open(os.path.join(root, "proj", "s%d.jsonl" % i), "w") as f:
-            for r in replies:
+            for r in replies + [None]:  # two typed prompts per session so the scripted-run filter keeps it
+                f.write(json.dumps({"type": "user", "message": {"content": "next please"}}) + "\n")
+                if r is None:
+                    break
                 f.write(json.dumps({"type": "assistant", "timestamp": "2026-01-01T00:00:00Z",
                                     "message": {"content": [{"type": "text", "text": r}]}}) + "\n")
     return root
@@ -122,6 +125,24 @@ class Banlist(unittest.TestCase):
             run(["unban", "SMOKING GUN"])
             self.assertEqual(run(["list"]).strip(), "delve")
 
+
+
+class Filters(unittest.TestCase):
+    def test_scripted_and_echoed_phrases_dropped(self):
+        root = tempfile.mkdtemp(); os.makedirs(os.path.join(root, "p"))
+        for i in range(4):
+            with open(os.path.join(root, "p", "s%d.jsonl" % i), "w") as f:
+                rows = [("user", "report printed stop"), ("assistant", "relay printed stop, quiet hold")]
+                if i % 2:  # second typed prompt: an interactive session
+                    rows += [("user", "ok"), ("assistant", "honestly fine, quiet hold")]
+                for t, c in rows:
+                    f.write(json.dumps({"type": t, "timestamp": "2026-01-01T00:00:00Z", "message": {"content": c}}) + "\n")
+        n, m, d, rows, _ = tics.analyze(tics.transcripts(3650, None, root), 1)
+        names = {r["phrase"] for r in rows}
+        self.assertEqual(m, 2)  # one-prompt sessions skipped
+        self.assertNotIn("printed stop", names)  # echoed from the prompt
+        self.assertIn("quiet hold", names)
+        self.assertIn("honestly", names)
 
 if __name__ == "__main__":
     unittest.main()
