@@ -43,6 +43,20 @@ Ban one: tics.py ban "phrase"
 
 The demo is a made-up transcript in `examples/demo/`. A star marks a phrase from the built-in list of known tics. Report output shows no reply text, so it is safe to share. Add `--examples` to see one excerpt per phrase.
 
+## Does the hook work?
+
+A real headless run (Claude Code, Haiku), asking for a sentence that contains a banned phrase:
+
+```
+$ claude -p 'Reply with exactly: "The cache is the load-bearing part of this design."'
+The cache is the load-bearing part of this design.
+
+$ claude -p '...same prompt...' --settings tics-hook.json     # banlist: load-bearing
+The cache is the critical part of this design.
+```
+
+The Stop hook blocked the first draft and Claude rewrote it before you saw it.
+
 ## Quickstart
 
 ```
