@@ -1,5 +1,7 @@
 # tics
 
+[![test](https://github.com/divex2407-collab/tics/actions/workflows/test.yml/badge.svg)](https://github.com/divex2407-collab/tics/actions/workflows/test.yml)
+
 Find the phrases your model keeps repeating. Ban them with a Stop hook.
 
 Models repeat verbal tics like "load-bearing" and "You're absolutely right" even when CLAUDE.md says not to. Rules in a prompt get ignored. A hook does not. tics reads your own Claude Code transcripts, ranks what your model repeats, and blocks any reply that uses a phrase on your banlist.
