@@ -1,0 +1,20 @@
+{"type": "user", "timestamp": "2026-11-06T10:00:00Z", "message": {"role": "user", "content": "Please continue with step 0."}}
+{"type": "assistant", "sessionId": "demo5", "timestamp": "2026-11-06T10:00:30Z", "message": {"role": "assistant", "content": [{"type": "text", "text": "That is the load-bearing part of the design. I wrapped the schema before the final step. I merged the planner to match the rest."}]}}
+{"type": "user", "timestamp": "2026-11-06T10:01:00Z", "message": {"role": "user", "content": "Please continue with step 1."}}
+{"type": "assistant", "sessionId": "demo5", "timestamp": "2026-11-06T10:01:30Z", "message": {"role": "assistant", "content": [{"type": "text", "text": "I updated the timer on the slow path. I checked the table in the shared module."}]}}
+{"type": "user", "timestamp": "2026-11-06T10:02:00Z", "message": {"role": "user", "content": "Please continue with step 2."}}
+{"type": "assistant", "sessionId": "demo5", "timestamp": "2026-11-06T10:02:30Z", "message": {"role": "assistant", "content": [{"type": "text", "text": "I merged the cache to match the rest. I merged the queue after a short pause."}]}}
+{"type": "user", "timestamp": "2026-11-06T10:03:00Z", "message": {"role": "user", "content": "Please continue with step 3."}}
+{"type": "assistant", "sessionId": "demo5", "timestamp": "2026-11-06T10:03:30Z", "message": {"role": "assistant", "content": [{"type": "text", "text": "You're absolutely right, I missed that. That is the load-bearing part of the design. I checked the cache after a short pause. I split the cache to match the rest."}]}}
+{"type": "user", "timestamp": "2026-11-06T10:04:00Z", "message": {"role": "user", "content": "Please continue with step 4."}}
+{"type": "assistant", "sessionId": "demo5", "timestamp": "2026-11-06T10:04:30Z", "message": {"role": "assistant", "content": [{"type": "text", "text": "I checked the form for the second case. I merged the parser on the slow path."}]}}
+{"type": "user", "timestamp": "2026-11-06T10:05:00Z", "message": {"role": "user", "content": "Please continue with step 5."}}
+{"type": "assistant", "sessionId": "demo5", "timestamp": "2026-11-06T10:05:30Z", "message": {"role": "assistant", "content": [{"type": "text", "text": "I merged the queue with fewer branches. I fixed the queue after a short pause."}]}}
+{"type": "user", "timestamp": "2026-11-06T10:06:00Z", "message": {"role": "user", "content": "Please continue with step 6."}}
+{"type": "assistant", "sessionId": "demo5", "timestamp": "2026-11-06T10:06:30Z", "message": {"role": "assistant", "content": [{"type": "text", "text": "That is the load-bearing part of the design. I renamed the router before the final step. I updated the loader with fewer branches."}]}}
+{"type": "user", "timestamp": "2026-11-06T10:07:00Z", "message": {"role": "user", "content": "Please continue with step 7."}}
+{"type": "assistant", "sessionId": "demo5", "timestamp": "2026-11-06T10:07:30Z", "message": {"role": "assistant", "content": [{"type": "text", "text": "You're absolutely right, I missed that. I merged the parser for the second case. I checked the schema with a clearer name. Let me know if you want another pass."}]}}
+{"type": "user", "timestamp": "2026-11-06T10:08:00Z", "message": {"role": "user", "content": "Please continue with step 8."}}
+{"type": "assistant", "sessionId": "demo5", "timestamp": "2026-11-06T10:08:30Z", "message": {"role": "assistant", "content": [{"type": "text", "text": "I removed the export with fewer branches. I merged the router before the final step."}]}}
+{"type": "user", "timestamp": "2026-11-06T10:09:00Z", "message": {"role": "user", "content": "Please continue with step 9."}}
+{"type": "assistant", "sessionId": "demo5", "timestamp": "2026-11-06T10:09:30Z", "message": {"role": "assistant", "content": [{"type": "text", "text": "That is the load-bearing part of the design. I merged the router with fewer branches. I split the planner for the second case."}]}}

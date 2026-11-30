@@ -1,0 +1,20 @@
+{"type": "user", "timestamp": "2026-11-01T10:00:00Z", "message": {"role": "user", "content": "Please continue with step 0."}}
+{"type": "assistant", "sessionId": "demo0", "timestamp": "2026-11-01T10:00:30Z", "message": {"role": "assistant", "content": [{"type": "text", "text": "You're absolutely right, I missed that. That is the load-bearing part of the design. I rewrote the cache in the shared module. I updated the loader for the second case."}]}}
+{"type": "user", "timestamp": "2026-11-01T10:01:00Z", "message": {"role": "user", "content": "Please continue with step 1."}}
+{"type": "assistant", "sessionId": "demo0", "timestamp": "2026-11-01T10:01:30Z", "message": {"role": "assistant", "content": [{"type": "text", "text": "I rewrote the form after a short pause. I merged the router after a short pause."}]}}
+{"type": "user", "timestamp": "2026-11-01T10:02:00Z", "message": {"role": "user", "content": "Please continue with step 2."}}
+{"type": "assistant", "sessionId": "demo0", "timestamp": "2026-11-01T10:02:30Z", "message": {"role": "assistant", "content": [{"type": "text", "text": "I fixed the planner in the shared module. I fixed the router for the second case. Found it, this is the smoking gun."}]}}
+{"type": "user", "timestamp": "2026-11-01T10:03:00Z", "message": {"role": "user", "content": "Please continue with step 3."}}
+{"type": "assistant", "sessionId": "demo0", "timestamp": "2026-11-01T10:03:30Z", "message": {"role": "assistant", "content": [{"type": "text", "text": "That is the load-bearing part of the design. I merged the planner after a short pause. I wrapped the loader with a clearer name."}]}}
+{"type": "user", "timestamp": "2026-11-01T10:04:00Z", "message": {"role": "user", "content": "Please continue with step 4."}}
+{"type": "assistant", "sessionId": "demo0", "timestamp": "2026-11-01T10:04:30Z", "message": {"role": "assistant", "content": [{"type": "text", "text": "You're absolutely right, I missed that. I wrapped the parser in the shared module. I updated the router after a short pause."}]}}
+{"type": "user", "timestamp": "2026-11-01T10:05:00Z", "message": {"role": "user", "content": "Please continue with step 5."}}
+{"type": "assistant", "sessionId": "demo0", "timestamp": "2026-11-01T10:05:30Z", "message": {"role": "assistant", "content": [{"type": "text", "text": "I merged the cache before the final step. I tested the cache for the second case. It's worth noting that the cache is cold."}]}}
+{"type": "user", "timestamp": "2026-11-01T10:06:00Z", "message": {"role": "user", "content": "Please continue with step 6."}}
+{"type": "assistant", "sessionId": "demo0", "timestamp": "2026-11-01T10:06:30Z", "message": {"role": "assistant", "content": [{"type": "text", "text": "That is the load-bearing part of the design. I wrapped the logger to match the rest. I fixed the form with a clearer name."}]}}
+{"type": "user", "timestamp": "2026-11-01T10:07:00Z", "message": {"role": "user", "content": "Please continue with step 7."}}
+{"type": "assistant", "sessionId": "demo0", "timestamp": "2026-11-01T10:07:30Z", "message": {"role": "assistant", "content": [{"type": "text", "text": "I rewrote the loader for the second case. I wrapped the parser with a clearer name. Let me know if you want another pass."}]}}
+{"type": "user", "timestamp": "2026-11-01T10:08:00Z", "message": {"role": "user", "content": "Please continue with step 8."}}
+{"type": "assistant", "sessionId": "demo0", "timestamp": "2026-11-01T10:08:30Z", "message": {"role": "assistant", "content": [{"type": "text", "text": "You're absolutely right, I missed that. I checked the table in the shared module. I rewrote the export with fewer branches."}]}}
+{"type": "user", "timestamp": "2026-11-01T10:09:00Z", "message": {"role": "user", "content": "Please continue with step 9."}}
+{"type": "assistant", "sessionId": "demo0", "timestamp": "2026-11-01T10:09:30Z", "message": {"role": "assistant", "content": [{"type": "text", "text": "That is the load-bearing part of the design. I rewrote the logger with a clearer name. I split the timer with a clearer name."}]}}
