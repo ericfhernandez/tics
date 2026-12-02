@@ -1,6 +1,6 @@
 # tics
 
-[![test](https://github.com/divex2407-collab/tics/actions/workflows/test.yml/badge.svg)](https://github.com/divex2407-collab/tics/actions/workflows/test.yml)
+[![test](https://github.com/ericfhernandez/tics/actions/workflows/test.yml/badge.svg)](https://github.com/ericfhernandez/tics/actions/workflows/test.yml)
 
 Find the phrases your model keeps repeating. Ban them with a Stop hook.
 
